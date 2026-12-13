@@ -1,0 +1,12 @@
+# HTTPS for the bot's small web side. PUBLIC_DOMAIN comes from .env (e.g. your-name.duckdns.org).
+#   /pay/*  Payme / Click payment notifications
+#   /app/*  the connect guide mini app
+{$PUBLIC_DOMAIN} {
+	handle /pay/* {
+		reverse_proxy bot:8080
+	}
+	handle /app/* {
+		reverse_proxy bot:8080
+	}
+	respond 404
+}
